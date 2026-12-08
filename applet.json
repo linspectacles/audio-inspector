@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "linspectacles-audio-inspector",
+  "name": "Audio Inspector",
+  "version": "0.1.1",
+  "author": "brunonlinespace",
+  "editor": "brunonlinespace",
+  "publisher": "brunonlinespace",
+  "organization_id": "linspectacles",
+  "organization_url": "https://github.com/linspectacles/",
+  "repository": "https://github.com/linspectacles/audio-inspector",
+  "order": 45,
+  "entrypoint": "audio_inspector/applet.py",
+  "factory": "create_applet",
+  "standalone": "standalone.py",
+  "description": "Read-only ALSA cards, PCM, MIDI and current-user PipeWire or native PulseAudio devices, endpoints, streams and links.",
+  "platforms": [
+    "linux"
+  ],
+  "read_only": true
+}
