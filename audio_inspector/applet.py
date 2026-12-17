@@ -6,7 +6,7 @@
 
 APPLET_ID = "linspectacles-audio-inspector"
 APPLET_NAME = "Audio Inspector"
-APPLET_VERSION = "0.1.1"
+APPLET_VERSION = "0.1.2"
 APPLET_AUTHOR = "brunonlinespace"
 APPLET_EDITOR = "brunonlinespace"
 APPLET_PUBLISHER = "brunonlinespace"

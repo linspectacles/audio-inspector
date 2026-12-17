@@ -4,7 +4,7 @@
 
 Audio Inspector is a standalone, read-only LinSpectacles applet for inspecting the Linux audio subsystem: kernel ALSA cards, PCM and MIDI interfaces, and the current user's PipeWire or native PulseAudio audio devices, endpoints, streams and routing.
 
-Current release: **0.1.1**
+Current release: **0.1.2**
 
 Repository: <https://github.com/linspectacles/audio-inspector>
 
@@ -106,33 +106,19 @@ linspectacles_audio_inspector/
 ├── LICENSE
 ├── README.md
 ├── standalone.py
-├── audio_inspector/
-│   ├── __init__.py
-│   ├── _support.py
-│   ├── alsa_data.py
-│   ├── applet.py
-│   ├── icon.png
-│   ├── pipewire_data.py
-│   ├── pulseaudio_data.py
-│   └── tests/
-│       ├── test_corrective_004.py
-│       ├── test_corrective_005.py
-│       ├── test_corrective_006.py
-│       ├── test_corrective_007.py
-│       ├── test_corrective_008.py
-│       ├── test_corrective_009.py
-│       ├── test_corrective_010.py
-│       ├── test_original_002.py
-│       └── test_reaudit_003.py
-└── qa/
-    ├── qt_acceptance_004.py
-    ├── qt_acceptance_005.py
-    └── qt_acceptance_006.py
+└── audio_inspector/
+    ├── __init__.py
+    ├── _support.py
+    ├── alsa_data.py
+    ├── applet.py
+    ├── icon.png
+    ├── pipewire_data.py
+    └── pulseaudio_data.py
 ```
 
 ### Source tests
 
-Regression checks (including adversarial malformed-record and link-state cases plus a worker-to-UI delivery contract using signal doubles) run with `python3 -m unittest discover -s linspectacles_audio_inspector/audio_inspector/tests -v` from the parent directory. On a Fedora system with PyQt6, run all three optional real-worker/Qt-widget acceptance harnesses using `QT_QPA_PLATFORM=offscreen python3 linspectacles_audio_inspector/qa/qt_acceptance_004.py` and `QT_QPA_PLATFORM=offscreen python3 linspectacles_audio_inspector/qa/qt_acceptance_005.py` and `QT_QPA_PLATFORM=offscreen python3 linspectacles_audio_inspector/qa/qt_acceptance_006.py`. The Qt harness uses fixture collectors and does not access real audio servers; **live Fedora audio-session and Hub integration tests remain separate, required acceptance checks**.
+Development regression checks (including adversarial malformed-record and link-state cases plus a worker-to-UI delivery contract using signal doubles) and optional real-worker/Qt-widget acceptance harnesses are maintained separately from the distributed source. The Qt harnesses use fixture collectors and do not access real audio servers; **live Fedora audio-session and Hub integration tests remain separate, required acceptance checks**.
 
 The root `create_applet` factory and standalone launcher are kept separate from the nested implementation. `applet.json` provides the Hub integration entrypoint.
 
